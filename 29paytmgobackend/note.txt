@@ -1,0 +1,28 @@
+docker run --name go-mysql \
+  -e MYSQL_ROOT_PASSWORD=sudhakar12 \
+  -e MYSQL_DATABASE=gopaytm \
+  -p 3306:3306 \
+  -d mysql:8.0
+
+entering into container 
+docker exec -it go-mysql mysql -uroot -ppassword
+
+docker exec -it go-mysql mysql -uroot -psudhakar12
+
+-> if u are in this means to come out use \c 
+
+go mod tidy
+This cleans up and adds any missing indirect dependencies.
+
+
+| Method         | Purpose                              | Similarity to `Scan`     | Example Code                                                       |
+| -------------- | ------------------------------------ | ------------------------ | ------------------------------------------------------------------ |
+| `Scan`         | Reads column values into variables   | ✅ Core function          | `row.Scan(&name, &age)`                                            |
+| `QueryRow`     | Fetches one row                      | Works with `Scan`        | `row := db.QueryRow("SELECT name FROM users WHERE id = ?", 1)`     |
+| `Query`        | Fetches multiple rows                | Used with `Scan` loop    | `rows, _ := db.Query("SELECT id, name FROM users")`                |
+| `Next`         | Moves to next row in results         | Enables `Scan` loop      | `for rows.Next() { rows.Scan(&id, &name) }`                        |
+| `Exec`         | Executes statement, no rows returned | Related to insert/update | `res, _ := db.Exec("UPDATE users SET active = 1 WHERE id = ?", 1)` |
+| `LastInsertId` | Gets ID from insert                  | Use after `Exec`         | `id, _ := res.LastInsertId()`                                      |
+| `RowsAffected` | Gets affected row count              | Use after `Exec`         | `count, _ := res.RowsAffected()`                                   |
+| `Prepare`      | Prepares query for reuse             | Used before Exec/Scan    | `stmt, _ := db.Prepare("INSERT INTO users(name) VALUES(?)")`       |
+| `Close`        | Frees resources                      | Used with Rows/Stmt      | `defer rows.Close()` or `stmt.Close()`                             |

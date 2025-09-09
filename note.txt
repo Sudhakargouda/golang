@@ -1,0 +1,202 @@
+//to see a prameter to build the go file => go env  => u type in terminal
+//if u want build go files for linux, windows
+
+//GOOS = "windows" go build
+//GOOS = "linux" go build
+
+Memory Management 
+
+new()                                       make()
+allocate memory but                 allocate memory and initilization
+no initilization        
+
+you will get a memory address       you will get a memory address 
+
+zeroed storage(no data)                  non-zeroed storage (data)
+
+| Feature        | `new()`                  | `make()`                                |
+| -------------- | ------------------------ | --------------------------------------- |
+| Purpose        | Allocates memory only    | Allocates memory **and** initializes it |
+| Initialization | No initialization        | Performs initialization                 |
+| Return Value   | Returns a memory address | Returns a memory address                |
+| Storage        | Zeroed storage (no data) | Non-zeroed storage (with data)          |
+| Usage Example  | `p := new(int)`          | `s := make([]int, 5)`                   |
+
+
+garabge collection happens automatically 
+
+Out of Scope or nil 
+
+
+//Array 
+In array what we give in box[] those are the final length
+
+https://pkg. go.dev/runtime
+
+
+| Operation                     | Description                                     | Example                                                                       |
+| ----------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| `len(slice)`                  | Gets the number of elements in the slice.       | `len([]int{1, 2, 3})` → `3`                                                   |
+| `append(slice, elem)`         | Adds elements to the end of the slice.          | `append([]int{1, 2}, 3)` → `[1, 2, 3]`                                        |
+| `copy(dest, src)`             | Copies elements from `src` to `dest`.           | `copy([]int{0, 0}, []int{1, 2})` → `2` (dest becomes `[1, 2]`)                |
+| `slice[i:j]`                  | Slices from index `i` to `j-1`.                 | `s := []int{10, 20, 30}; s[1:3]` → `[20, 30]`                                 |
+| `slice[:]`                    | Returns a copy of the full slice.               | `s := []int{1, 2}; s[:]` → `[1, 2]`                                           |
+| `sort.Ints(slice)`            | Sorts a slice of integers in ascending order.   | `s := []int{3, 1, 2}; sort.Ints(s)` → `[1, 2, 3]`                             |
+| `sort.Strings(slice)`         | Sorts a slice of strings alphabetically.        | `s := []string{"b", "a"}; sort.Strings(s)` → `["a", "b"]`                     |
+| `sort.Float64s(slice)`        | Sorts a slice of float64 values.                | `s := []float64{2.2, 1.1}; sort.Float64s(s)` → `[1.1, 2.2]`                   |
+| `sort.Slice(slice, func)`     | Sorts slice with a custom function.             | `sort.Slice(s, func(i, j int) bool { return s[i] > s[j] })` (descending)      |
+| `make([]T, length)`           | Creates a slice with default values.            | `make([]int, 3)` → `[0, 0, 0]`                                                |
+| `make([]T, length, capacity)` | Creates slice with defined length and capacity. | `make([]int, 2, 5)`                                                           |
+| `for i, v := range slice`     | Loops through slice using index and value.      | `for i, v := range []int{10, 20} { fmt.Println(i, v) }`                       |
+| Delete from slice             | Remove an item at index `i`.                    | `s = append(s[:i], s[i+1:]...)`                                               |
+| Check if slice is empty       | Use `len(slice) == 0` to check.                 | `len([]int{}) == 0` → `true`                                                  |
+| Reverse a slice (manual)      | Reverse elements in-place.                      | `for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 { s[i], s[j] = s[j], s[i] }` |
+
+
+| Operation                  | Description                                  | Example                                                             |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------- |
+| `var a [3]int`             | Declare an array of 3 integers (default 0s). | `var a [3]int` → `[0, 0, 0]`                                        |
+| `a := [3]int{1, 2, 3}`     | Declare and initialize with values.          | `a := [3]int{1, 2, 3}`                                              |
+| `a := [...]int{1, 2, 3}`   | Let Go determine the length.                 | `a := [...]int{1, 2, 3}` → length is 3                              |
+| `len(a)`                   | Returns number of elements.                  | `len([3]int{1, 2, 3})` → `3`                                        |
+| `a[i]`                     | Access element by index.                     | `a := [3]int{10, 20, 30}; a[1]` → `20`                              |
+| `a[i] = value`             | Assign a value to index `i`.                 | `a[0] = 100` changes array to `[100, 20, 30]`                       |
+| `for i, v := range a`      | Loop through array.                          | `for i, v := range a { fmt.Println(i, v) }`                         |
+| Arrays are **value types** | Assigning copies data, not a reference.      | `b := a // full copy`                                               |
+| Arrays vs Slices           | Arrays: fixed-size; Slices: dynamic.         | `a := [3]int{1,2,3}`, `s := []int{1,2,3}`                           |
+| Pass to function           | Whole array is copied.                       | `func modify(a [3]int) { a[0] = 100 }` does **not** change original |
+
+
+Important Difference from Slices
+
+| Feature             | Array                            | Slice                             |
+| ------------------- | -------------------------------- | --------------------------------- |
+| Length              | Fixed                            | Dynamic                           |
+| Memory              | Entire array is copied on assign | Slice references underlying array |
+| Common in practice? | Less common                      | **More commonly used**            |
+| Declaration         | `var a [3]int`                   | `s := []int{1, 2, 3}`             |
+
+
+
+A struct in Go is used to define a composite data type. 
+Here’s an example of a Person struct:
+
+package main
+
+import "fmt"
+
+// Define a struct named Person
+type Person struct {
+    Name    string
+    Age     int
+    Address string
+}
+
+func main() {
+    // Create an instance of Person
+    person := Person{
+        Name:    "Alice",
+        Age:     30,
+        Address: "123 Main St",
+    }
+
+    // Access and print the fields of the struct
+    fmt.Printf("Name: %s, Age: %d, Address: %s\n", person.Name, person.Age, person.Address)
+}
+
+An interface in Go defines a set of method signatures. 
+Here’s an example of an Animal interface with a Speak method:
+
+package main
+
+import "fmt"
+
+// Define an interface named Animal
+type Animal interface {
+    Speak() string
+}
+
+// Define a struct named Dog
+type Dog struct {
+    Name string
+}
+
+// Implement the Speak method for Dog
+func (d Dog) Speak() string {
+    return "Woof!"
+}
+
+// Define a struct named Cat
+type Cat struct {
+    Name string
+}
+
+// Implement the Speak method for Cat
+func (c Cat) Speak() string {
+    return "Meow!"
+}
+
+func main() {
+    // Create instances of Dog and Cat
+    dog := Dog{Name: "Buddy"}
+    cat := Cat{Name: "Whiskers"}
+
+    // Use a function that accepts any type that satisfies the Animal interface
+    printAnimalSound(dog)
+    printAnimalSound(cat)
+}
+
+// Define a function that accepts an Animal
+func printAnimalSound(a Animal) {
+    fmt.Printf("%s says %s\n", a, a.Speak())
+}
+
+Struct Example:
+The Person struct groups related fields (Name, Age, Address) into a single data structure.
+An instance of Person is created and its fields are accessed and printed.
+
+Interface Example:
+The Animal interface defines a method signature Speak() string.
+Two structs, Dog and Cat, implement the Speak method.
+The printAnimalSound function accepts any type that satisfies the Animal interface, demonstrating polymorphism.
+
+
+There are lots of functions in Go’s standard library and popular packages that 
+expect pointers (addresses) as input so they can modify the value you provide. 
+These functions rely on getting a memory address so they can write data back into your 
+variables.
+
+Examples of common functions that expect pointers (addresses):
+
+| Function / Method                            | What it does                       | Why it needs a pointer                     |
+| -------------------------------------------- | ---------------------------------- | ------------------------------------------ |
+| `json.Unmarshal(data, &v)`                   | Decode JSON into struct            | So it can fill `v` with data               |
+| `json.NewDecoder(r.Body).Decode(&v)`         | Decode JSON from reader            | Same reason: needs address to write into   |
+| `sql.Row.Scan(&var1, &var2)`                 | Read DB row columns into variables | So it can store DB values inside your vars |
+| `flag.IntVar(&intVar, "flag", 0, "desc")`    | Bind command-line flag to variable | To update variable when flag is parsed     |
+| `binary.Read(r, binary.LittleEndian, &data)` | Read binary data into struct       | Needs pointer to write into memory         |
+
+Why do these functions want pointers?
+Go passes function arguments by value (copies) by default.
+
+To modify the caller’s variable, they need the memory address (pointer).
+
+Passing a pointer lets them change the original variable, not just a copy.
+
+When you pass a pointer, the function can:
+Set fields on your struct.
+
+Change variable values.
+
+Fill slices or maps.
+
+When you don’t pass a pointer (just a value):
+The function only reads your data.
+
+It cannot modify your variables.
+
+Summary:
+| Use case                          | Pass pointer (`&value`)? |
+| --------------------------------- | ------------------------ |
+| Function **modifies** your data   | Yes                      |
+| Function only **reads** your data | No                       |
